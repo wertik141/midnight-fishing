@@ -1,0 +1,80 @@
+﻿Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== FIGHT SIMULATION (balanced policy) ===
+perch      norm=0.25 bamboo   : WIN    t= 12.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+perch      norm=0.65 bamboo   : WIN    t= 14.3s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+perch      norm=0.92 bamboo   : WIN    t= 15.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+bream      norm=0.25 bamboo   : WIN    t= 13.5s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+bream      norm=0.65 bamboo   : WIN    t= 14.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+bream      norm=0.92 bamboo   : WIN    t= 15.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+trout      norm=0.25 bamboo   : WIN    t= 16.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+trout      norm=0.65 bamboo   : WIN    t= 19.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+trout      norm=0.92 bamboo   : WIN    t= 21.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+tench      norm=0.25 bamboo   : WIN    t= 15.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+tench      norm=0.65 bamboo   : WIN    t= 17.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+tench      norm=0.92 bamboo   : WIN    t= 18.5s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+pike       norm=0.25 bamboo   : WIN    t= 18.4s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+pike       norm=0.65 bamboo   : WIN    t= 22.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+pike       norm=0.92 bamboo   : WIN    t= 24.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+walleye    norm=0.25 bamboo   : WIN    t= 16.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+walleye    norm=0.65 bamboo   : WIN    t= 18.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+walleye    norm=0.92 bamboo   : WIN    t= 21.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       norm=0.25 bamboo   : WIN    t= 18.3s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       norm=0.65 bamboo   : WIN    t= 22.6s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       norm=0.92 bamboo   : WIN    t= 24.6s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    norm=0.25 bamboo   : WIN    t= 18.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    norm=0.65 bamboo   : WIN    t= 22.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    norm=0.92 bamboo   : WIN    t= 26.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        norm=0.25 bamboo   : WIN    t= 17.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        norm=0.65 bamboo   : WIN    t= 19.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        norm=0.92 bamboo   : WIN    t= 21.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   norm=0.25 bamboo   : WIN    t= 21.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   norm=0.65 bamboo   : WIN    t= 27.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   norm=0.92 bamboo   : WIN    t= 32.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        norm=0.25 bamboo   : WIN    t= 17.3s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        norm=0.65 bamboo   : WIN    t= 19.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        norm=0.92 bamboo   : WIN    t= 22.3s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  norm=0.25 bamboo   : WIN    t= 25.5s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  norm=0.65 bamboo   : WIN    t= 32.6s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  norm=0.92 bamboo   : WIN    t= 39.1s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+=== ROD PROGRESSION (norm=0.8) ===
+carp       bamboo   : WIN    t= 24.4s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       carbon   : WIN    t= 20.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       storm    : WIN    t= 15.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+carp       phantom  : WIN    t= 12.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    bamboo   : WIN    t= 24.0s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    carbon   : WIN    t= 19.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    storm    : WIN    t= 15.5s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+catfish    phantom  : WIN    t= 13.9s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        bamboo   : WIN    t= 21.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        carbon   : WIN    t= 17.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        storm    : WIN    t= 12.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+eel        phantom  : WIN    t= 12.1s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   bamboo   : WIN    t= 29.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   carbon   : WIN    t= 24.4s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   storm    : WIN    t= 19.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+sturgeon   phantom  : WIN    t= 18.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        bamboo   : WIN    t= 20.8s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        carbon   : WIN    t= 18.1s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        storm    : WIN    t= 12.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+koi        phantom  : WIN    t= 12.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  bamboo   : WIN    t= 35.2s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  carbon   : WIN    t= 30.7s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  storm    : WIN    t= 24.5s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+leviathan  phantom  : WIN    t= 22.4s tension=0.00 dist=0.0 stamina=0.00 reason=landed
+=== POLICY SANITY (norm=0.6, bamboo) ===
+perch      always-hold: LOSE t= 2.8s reason=snapped | never-reel: LOSE t= 3.7s reason=escaped
+pike       always-hold: LOSE t= 2.2s reason=snapped | never-reel: LOSE t= 3.7s reason=escaped
+carp       always-hold: LOSE t= 2.0s reason=snapped | never-reel: LOSE t= 3.7s reason=escaped
+SIM DONE
+Godot_v4.8-stable_win64_console.exe : WARNING: 21 ObjectDB instances were leaked at exit (run with `--verbose` for deta
+ils).
+строка:1 знак:34
++ ... ER='Dummy'; & 'C:\Users\Insaq\Tools\Godot\4.8\Godot_v4.8-stable_win64 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 21 Obj...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

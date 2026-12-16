@@ -1,0 +1,26 @@
+﻿Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Godot_v4.8-stable_win64_console.exe : SCRIPT ERROR: Parse Error: Cannot infer the type of "px" variable because the val
+ue doesn't have a set type.
+строка:1 знак:1
++ & 'C:\Users\Insaq\Tools\Godot\4.8\Godot_v4.8-stable_win64_console.exe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (SCRIPT ERROR: P...ave a set type.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: GDScript::reload (res://scripts/lake_world.gd:606)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pz" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/lake_world.gd:607)
+SCRIPT ERROR: Parse Error: Too few arguments for "_add_lantern_post()" call. Expected at least 6 but received 5.
+   at: GDScript::reload (res://scripts/lake_world.gd:697)
+SCRIPT ERROR: Parse Error: Invalid argument for "_add_lantern_post()" function: argument 4 should be "float" but is "St
+andardMaterial3D".
+   at: GDScript::reload (res://scripts/lake_world.gd:697)
+SCRIPT ERROR: Parse Error: Value of type "GradientTexture1D" cannot be assigned to a variable of type "Gradient".
+   at: GDScript::reload (res://scripts/lake_world.gd:1159)
+SCRIPT ERROR: Parse Error: Value of type "GradientTexture1D" cannot be assigned to a variable of type "Gradient".
+   at: GDScript::reload (res://scripts/lake_world.gd:1205)
+SCRIPT ERROR: Parse Error: Value of type "GradientTexture1D" cannot be assigned to a variable of type "Gradient".
+   at: GDScript::reload (res://scripts/lake_world.gd:1244)
+ERROR: Failed to load script "res://scripts/lake_world.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://wertik141.github.io/midnight-fishing/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/ru_menu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/ru_journal.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/ru_travel.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/ru_shop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/world_mistcove.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/world_emberpier.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wertik141.github.io/midnight-fishing/assets/shots/fish_koi.jpg</image:loc></image:image>
+  </url>
+</urlset>

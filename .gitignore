@@ -1,0 +1,6 @@
+# Godot caches and local build output
+.godot/
+build/
+*.tmp
+Thumbs.db
+.DS_Store

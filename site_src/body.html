@@ -1,0 +1,745 @@
+<a class="skip-link" href="#about">Перейти к содержанию</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aurora-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="scrollbar" aria-hidden="true"></div>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- UI icons -->
+  <symbol id="i-moon" viewBox="0 0 48 48"><path d="M31 6a18.5 18.5 0 1 0 11 27.5A15.5 15.5 0 0 1 31 6z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 48 48"><path d="M5 24c5-9 18-12 27-5l8-6-1.5 11L40 35l-8-6c-9 7-22 4-27-5z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="22" r="1.8" fill="currentColor"/><path d="M23 15c2 5 2 12 0 17" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 48 48"><circle cx="24" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M24 15v27M14 24h20M9 30c2 8 8 12 15 12s13-4 15-12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><path d="M8 9h13a5 5 0 0 1 5 5v25a4 4 0 0 0-4-4H8zM40 9H27a5 5 0 0 0-5 5v25a4 4 0 0 1 4-4h14z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 48 48"><path d="M7 11l11-4 12 4 11-4v30l-11 4-12-4-11 4zM18 7v30M30 11v30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".7"/></symbol>
+  <symbol id="i-rod" viewBox="0 0 48 48"><path d="M8 41L38 7M30 17c5 3 7 10 6 18M24 28c3 6 7 9 12 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 48 48"><path d="M24 5l4.5 13.5L42 23l-13.5 4.5L24 41l-4.5-13.5L6 23l13.5-4.5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M38 6v8M34 10h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 48 48"><circle cx="17" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4 40c0-8 5.5-13 13-13s13 5 13 13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="18" r="5.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M33 29c6 0 11 4 11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 6l5.3 11.7L42 19.5l-9.2 8.7 2.4 12.8L24 34.8 12.8 41 15.2 28.2 6 19.5l12.7-1.8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M24 5v14" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M24 11v6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 48 48"><path d="M24 6v26M13 23l11 10 11-10M7 40h34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-worm" viewBox="0 0 48 48"><path d="M8 30c5-12 14-16 18-8s8 10 14-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M31 31l11 11" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 48 48"><path d="M24 40V8M12 20L24 8l12 12" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><path d="M9 25l10 10 20-22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 5a13 13 0 0 0-8 23c2 2 3 4 3 7h10c0-3 1-5 3-7a13 13 0 0 0-8-23zM19 41h10M21 45h6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 4c-8 0-14 6-14 14 0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+
+  <!-- Fish silhouettes (240 x 100) -->
+  <symbol id="fish-stream" viewBox="0 0 240 100">
+    <path d="M32 50C56 30 118 22 168 31c24 4 42 13 56 19-14 10-32 19-56 24-50 10-112 4-136-24z" fill="currentColor"/>
+    <path d="M34 50 6 28c9 13 9 31 0 44z" fill="currentColor" opacity=".8"/>
+    <path d="M104 27c8-16 26-18 36 0z" fill="currentColor" opacity=".62"/>
+    <path d="M120 73c5 12 18 14 24 1z" fill="currentColor" opacity=".55"/>
+    <path d="M58 69c10 8 24 11 38 11-12-5-24-8-38-11z" fill="currentColor" opacity=".45"/>
+    <circle cx="197" cy="46" r="3.4" fill="#06101e"/><circle cx="198" cy="45" r="1.1" fill="#fff"/>
+    <path d="M180 35c-5 10-5 21 0 31" fill="none" stroke="#06101e" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+    <g fill="#06101e" opacity=".28"><circle cx="90" cy="42" r="2.4"/><circle cx="104" cy="52" r="2"/><circle cx="122" cy="40" r="2.2"/><circle cx="136" cy="54" r="2"/><circle cx="150" cy="44" r="1.8"/></g>
+  </symbol>
+  <symbol id="fish-perch" viewBox="0 0 240 100">
+    <path d="M34 50C48 26 100 15 150 23c30 5 54 16 70 27-16 12-40 24-70 29-50 9-102-2-116-29z" fill="currentColor"/>
+    <path d="M36 50 8 26c9 14 9 34 0 48z" fill="currentColor" opacity=".8"/>
+    <path d="M78 22l10-16 7 14 10-17 7 16 11-15 6 17 11-11 4 14z" fill="currentColor" opacity=".7"/>
+    <path d="M112 76c5 11 18 13 24 0z" fill="currentColor" opacity=".55"/>
+    <g fill="#06101e" opacity=".24"><path d="M92 22c-6 18-6 38 0 56h9c-6-18-6-38 0-56z"/><path d="M120 22c-6 18-6 40 0 58h9c-6-18-6-40 0-58z"/><path d="M148 26c-5 16-5 36 0 52h8c-5-16-5-36 0-52z"/></g>
+    <circle cx="197" cy="45" r="3.4" fill="#06101e"/><circle cx="198" cy="44" r="1.1" fill="#fff"/>
+    <path d="M181 34c-5 10-5 22 0 32" fill="none" stroke="#06101e" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+  <symbol id="fish-deep" viewBox="0 0 240 100">
+    <path d="M36 50C42 20 92 8 148 17c36 6 58 21 72 33-14 14-36 29-72 35-56 9-106-3-112-35z" fill="currentColor"/>
+    <path d="M38 50 10 25c9 15 9 35 0 50z" fill="currentColor" opacity=".8"/>
+    <path d="M84 20C106 2 140 4 164 21z" fill="currentColor" opacity=".62"/>
+    <path d="M118 82c6 10 18 11 24 0z" fill="currentColor" opacity=".5"/>
+    <path d="M52 62c8 8 20 12 34 13-10-6-22-10-34-13z" fill="currentColor" opacity=".42"/>
+    <g fill="#06101e" opacity=".2"><circle cx="96" cy="40" r="9"/><circle cx="124" cy="56" r="11"/><circle cx="152" cy="38" r="8"/><circle cx="78" cy="58" r="6"/></g>
+    <circle cx="197" cy="44" r="3.2" fill="#06101e"/><circle cx="198" cy="43" r="1" fill="#fff"/>
+    <path d="M181 34c-4 9-4 20 0 29" fill="none" stroke="#06101e" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+  </symbol>
+  <symbol id="fish-torpedo" viewBox="0 0 240 100">
+    <path d="M20 52C58 38 128 33 180 37c22 2 36 8 48 15-12 7-26 13-48 15-52 6-122 0-160-15z" fill="currentColor"/>
+    <path d="M22 52 2 34c7 11 7 25 0 36z" fill="currentColor" opacity=".8"/>
+    <path d="M158 36c8-12 24-11 30 1z" fill="currentColor" opacity=".65"/>
+    <path d="M166 67c6 11 20 11 26 0z" fill="currentColor" opacity=".55"/>
+    <path d="M206 55l18 10-16-1z" fill="currentColor" opacity=".7"/>
+    <g fill="#06101e" opacity=".22"><ellipse cx="120" cy="48" rx="12" ry="3"/><ellipse cx="146" cy="55" rx="10" ry="2.6"/><ellipse cx="92" cy="54" rx="10" ry="2.6"/></g>
+    <circle cx="205" cy="47" r="2.8" fill="#06101e"/><circle cx="206" cy="46" r=".9" fill="#fff"/>
+    <path d="M190 39c-3 8-3 18 0 26" fill="none" stroke="#06101e" stroke-width="2.2" stroke-linecap="round" opacity=".4"/>
+  </symbol>
+  <symbol id="fish-catfish" viewBox="0 0 240 100">
+    <path d="M28 52C58 40 118 38 170 42c24 2 40 5 52 12-12 10-28 15-52 16-52 3-112-2-142-18z" fill="currentColor"/>
+    <path d="M30 52 6 37c7 10 7 22 0 31z" fill="currentColor" opacity=".8"/>
+    <path d="M116 40c8-12 24-12 32 1z" fill="currentColor" opacity=".6"/>
+    <path d="M60 63c10 6 22 8 34 9-10-4-22-7-34-9z" fill="currentColor" opacity=".4"/>
+    <path d="M208 62c10 6 18 10 28 14M204 66c6 10 8 16 8 22M198 68c1 8 0 14-3 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <circle cx="199" cy="48" r="2.8" fill="#06101e"/><circle cx="200" cy="47" r=".9" fill="#fff"/>
+    <path d="M220 57c-6 1-10 3-14 5" fill="none" stroke="#06101e" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+  <symbol id="fish-eel" viewBox="0 0 240 100">
+    <path d="M8 76C38 44 70 32 102 50c26 15 50 24 76 8 20-12 36-22 58-18-10 11-24 20-42 30-30 17-62 22-94 8-26-12-50-10-78 12z" fill="currentColor"/>
+    <path d="M40 52C66 34 96 36 122 54c24 16 50 20 76 4-20 22-52 24-84 8-22-12-48-12-74 0z" fill="currentColor" opacity=".5"/>
+    <circle cx="222" cy="42" r="2.8" fill="#06101e"/><circle cx="222.6" cy="41.2" r=".9" fill="#fff"/>
+    <path d="M216 44c4 2 8 2 12-2" fill="none" stroke="#06101e" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+  <symbol id="fish-sturgeon" viewBox="0 0 240 100">
+    <path d="M28 52C58 38 108 32 158 35c30 2 56 9 82 15-24 8-48 15-78 18-50 5-106-2-134-16z" fill="currentColor"/>
+    <path d="M30 52 6 32c7 12 7 28 0 40z" fill="currentColor" opacity=".8"/>
+    <path d="M166 36c6-10 18-10 24 0z" fill="currentColor" opacity=".62"/>
+    <path d="M94 34l6-9 6 8 6-9 6 9 6-8 6 9 6-8 6 9" fill="none" stroke="#06101e" stroke-width="2.6" stroke-linejoin="round" opacity=".35"/>
+    <g fill="#06101e" opacity=".28"><path d="M72 44l6 6-6 6-6-6z"/><path d="M98 50l6 6-6 6-6-6z"/><path d="M124 52l6 6-6 6-6-6z"/><path d="M150 52l5 5-5 5-5-5z"/></g>
+    <circle cx="205" cy="47" r="2.6" fill="#06101e"/><circle cx="205.6" cy="46.2" r=".9" fill="#fff"/>
+  </symbol>
+  <symbol id="fish-leviathan" viewBox="0 0 240 100">
+    <path d="M28 54C44 26 96 16 150 22c34 4 56 18 74 32-18 16-46 28-78 30-50 4-98-8-118-30z" fill="currentColor"/>
+    <path d="M30 54 2 22c10 16 10 48 0 64z" fill="currentColor" opacity=".82"/>
+    <path d="M82 22 94 2l12 16L120 0l12 18 14-16 6 22z" fill="currentColor" opacity=".7"/>
+    <path d="M108 80c8 16 28 16 36 0z" fill="currentColor" opacity=".55"/>
+    <path d="M60 67c12 9 28 13 44 14-14-6-30-11-44-14z" fill="currentColor" opacity=".45"/>
+    <path d="M186 62l7 11 8-11 7 11 8-10-4 14h-22z" fill="currentColor" opacity=".9"/>
+    <g fill="#06101e" opacity=".22"><circle cx="120" cy="38" r="7"/><circle cx="148" cy="50" r="9"/><circle cx="96" cy="50" r="6"/><circle cx="72" cy="42" r="4"/></g>
+    <circle cx="198" cy="44" r="4.2" fill="#06101e"/><circle cx="199" cy="43" r="1.4" fill="#fff"/>
+    <path d="M180 32c-6 11-6 24 0 35" fill="none" stroke="#06101e" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+
+  <!-- Bait glyphs (24 x 24) -->
+  <symbol id="g-worm" viewBox="0 0 24 24"><path d="M3 14c2-6 5-8 7-4s4 5 8-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 19c3-4 6-5 9-3s5 2 9-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></symbol>
+  <symbol id="g-dough" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10c1-2 3-3 5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cx="10.5" cy="14" r="1" fill="currentColor" opacity=".55"/><circle cx="14.5" cy="15.5" r="1" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="g-minnow" viewBox="0 0 24 24"><path d="M2.5 12c4-5.5 10.5-6 15.5-2l3.5-2.5-1.2 4.5 1.2 4.5-3.5-2.5c-5 4-11.5 3.5-15.5-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11.4" r=".9" fill="currentColor"/></symbol>
+  <symbol id="g-spinner" viewBox="0 0 24 24"><path d="M12 3v18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 8c5 .5 8 3.5 8 7.5-3.5-.3-6.5-2.5-8-7.5z" fill="currentColor" opacity=".6"/><circle cx="12" cy="3.6" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="g-frog" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11.5c0-3 3-4.5 7-4.5s7 1.5 7 4.5c0 4-3 5-4 8h-2l-1-4-1 4H9c-1-3-4-4-4-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="g-glowbug" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M9 7.5L8 4.5M15 7.5l1-3M12 6.5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/></symbol>
+  <symbol id="g-beetle" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v14M7 11L4 9M17 11l3-2M7 16l-3 2M17 16l3 2M9 5l3 2 3-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="g-shrimp" viewBox="0 0 24 24"><path d="M19 6c-7-2-13 2-13 8 0 4 3 6 6 6 3 0 5-2 5-5 0-2-1-3-3-3-2 0-3 1-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17 5l3 1M18 9h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="g-fly" viewBox="0 0 24 24"><path d="M12 4c-4 3-6 7-3 10s6 1 3-4c-3 5 0 8 3 4s1-7-3-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="4.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="g-crab" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6" ry="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10L3 7l1-3M18 10l3-3-1-3M7 16.5l-3 3M17 16.5l3 3M10 17.5l-1 3.5M14 17.5l1 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="11.5" r=".9" fill="currentColor"/></symbol>
+  <symbol id="g-squid" viewBox="0 0 24 24"><path d="M8 11c0-5 2-7 4-7s4 2 4 7c0 3-2 5-4 5s-4-2-4-5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 15c-1 3-2 4-4 5M10 17l-1 5M14 17l1 5M16 15c1 3 2 4 4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Midnight Fishing — наверх">
+      <svg><use href="#i-moon"/></svg>
+      MIDNIGHT FISHING
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Разделы страницы">
+      <a href="#about">Об игре</a>
+      <a href="#loop">Как играть</a>
+      <a href="#world">Локации</a>
+      <a href="#fish">Рыбы</a>
+      <a href="#gear">Снаряжение</a>
+      <a href="#progress">Заказы</a>
+      <a href="#gallery">Интерфейс</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" title="Включить ночную музыку">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="label">Атмосфера</span>
+    </button>
+    <a class="btn btn-primary nav-cta" href="#download">
+      <svg width="15" height="15"><use href="#i-download"/></svg>
+      <span>Скачать</span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-bob" aria-hidden="true">
+      <span class="ripple r1"></span><span class="ripple r2"></span><span class="ripple r3"></span>
+      <span class="bob-body"><i class="bob-tip"></i><i class="bob-ball"></i></span>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow reveal in">
+          <svg><use href="#i-moon"/></svg>
+          Озеро Ноктюрн · Ночная 3D-рыбалка
+        </div>
+        <h1 class="reveal in" data-delay="1">
+          MIDNIGHT
+          <span class="line-2">FISHING</span>
+        </h1>
+        <p class="hero-tagline reveal in" data-delay="2">Тихая ночь. Беспокойное озеро. Что-то клюёт.</p>
+        <p class="hero-desc reveal in" data-delay="3">
+          Уютная ночная 3D-рыбалка у озера Ноктюрн: забрасывайте удочку с деревянного причала,
+          следите за светящимся поплавком, вываживайте легенд и собирайте целую коллекцию ночных историй.
+        </p>
+        <div class="hero-actions reveal in" data-delay="3">
+          <a class="btn btn-primary" href="build/MidnightFishing.exe" download>
+            <svg width="17" height="17"><use href="#i-download"/></svg>
+            Скачать для Windows
+          </a>
+          <a class="btn btn-ghost" href="#fish">Открыть энциклопедию рыб</a>
+        </div>
+        <div class="hero-meta reveal in" data-delay="3">
+          <span class="chip"><span class="dot"></span> v1.0.0 · Windows</span>
+          <span class="chip">≈ <b>105 МБ</b> · без установки</span>
+          <span class="chip">Godot <b>4.8</b> · low-spec 3D</span>
+          <span class="chip"><b>66</b> видов рыб</span>
+        </div>
+      </div>
+
+      <div class="hud-stack reveal in" data-delay="2" aria-label="Превью игрового интерфейса">
+        <div class="toast-zone" id="toastZone" aria-hidden="true"></div>
+        <div class="hud-card">
+          <div class="hud-top">
+            <div class="hud-loc">
+              <div class="hud-ic"><svg><use href="#i-moon"/></svg></div>
+              <div>
+                <b>Тихий причал</b>
+                <span>21:36 · Ясная ночь · 12°C</span>
+              </div>
+            </div>
+            <div class="hud-coins"><svg width="16" height="16"><use href="#i-coin"/></svg> 501</div>
+          </div>
+          <div class="hud-order">
+            <div class="hud-order-head"><span>Ночные заказы</span><span>2 из 10</span></div>
+            <div class="hud-quest"><span>Первая рябь</span><span>3 / 3</span></div>
+            <div class="hud-bar"><i style="width:100%"></i></div>
+            <div class="hud-quest" style="margin-top:12px"><span>Зубы и хвост</span><span>1 / 2</span></div>
+            <div class="hud-bar"><i style="width:50%"></i></div>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-row"><span>УДОЧКА</span><b>Заклинатель бури</b></div>
+          <div class="hud-row" style="margin-top:2px;color:var(--dim);letter-spacing:.05em">PWR 1.36 · REEL 1.42 · CAST 1.32</div>
+          <div class="hud-divider"></div>
+          <div class="hud-bait">
+            <span class="glyph"><svg><use href="#i-worm"/></svg></span>
+            <b>Наживка</b>
+            <span class="stock">Червь-выползок · ∞</span>
+          </div>
+          <button class="inv-btn" id="demoInvBtn" type="button">
+            Инвентарь <kbd>I</kbd>
+          </button>
+        </div>
+        <div class="hud-catch" aria-hidden="true">
+          <svg class="fish-svg" viewBox="0 0 240 100"><use href="#fish-perch"/></svg>
+          <div>
+            <b>Речной окунь</b>
+            <span>670 г · 35 см · <em>+27 XP</em></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-item"><i></i><b>66</b> видов рыб</div>
+      <div class="ticker-item"><i></i><b>10</b> ночных локаций</div>
+      <div class="ticker-item"><i></i><b>25</b> удочек</div>
+      <div class="ticker-item"><i></i><b>22</b> наживки</div>
+      <div class="ticker-item"><i></i><b>12</b> предметов снаряжения</div>
+      <div class="ticker-item"><i></i><b>10</b> ночных заказов</div>
+      <div class="ticker-item"><i></i><b>6</b> ступеней редкости</div>
+      <div class="ticker-item"><i></i><b>6</b> рыбаков по LAN</div>
+      <div class="ticker-item"><i></i>Журнал · Магазин · Садок · Карта мест</div>
+      <div class="ticker-item"><i></i>Только ночь. Только озеро. Только ты и поплавок.</div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-spark"/></svg> Ночь у озера</div>
+        <h2>Одна удочка. Десять берегов.<br><em>66</em> историй под водой.</h2>
+        <p class="lead">
+          Начните с простой ивовой удочки на Тихом причале — и постепенно откройте все уголки озера Ноктюрн:
+          от туманной бухты с сиянием до Бездны океана, где вода становится чернилами. Никакой суеты:
+          только плеск волн, тёплый свет фонаря и рыба, которая уже присматривается к наживке.
+        </p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat reveal"><b data-count="66">66</b><span>видов рыб</span></div>
+        <div class="stat reveal" data-delay="1"><b data-count="10">10</b><span>ночных локаций</span></div>
+        <div class="stat reveal" data-delay="2"><b data-count="25">25</b><span>удочек</span></div>
+        <div class="stat reveal" data-delay="3"><b data-count="22">22</b><span>наживок</span></div>
+      </div>
+
+      <div class="feature-grid" style="margin-top:16px">
+        <article class="f-card reveal">
+          <div class="f-icon"><svg><use href="#i-fish"/></svg></div>
+          <h3>Живое озеро</h3>
+          <p>У каждой рыбы свой характер, вес, длина, любимая наживка и манера борьбы. Одни уходят в глубину, другие яростно бьются у поверхности, третьи выпрыгивают из воды.</p>
+          <span class="tag">6 ступеней редкости · от обычной до мифической</span>
+        </article>
+        <article class="f-card reveal" data-delay="1">
+          <div class="f-icon"><svg><use href="#i-rod"/></svg></div>
+          <h3>Снаряжение на любой вкус</h3>
+          <p>25 удочек, 22 наживки, лодки, фонари, рюкзаки и прикормки. Улучшения складываются в реальные бонусы: дальность заброса, удача, доход с садка и спокойная леска на рывках.</p>
+          <span class="tag">PWR · REEL · CAST · LINE · LUCK</span>
+        </article>
+        <article class="f-card reveal" data-delay="2">
+          <div class="f-icon"><svg><use href="#i-book"/></svg></div>
+          <h3>Журнал и ночные заказы</h3>
+          <p>Каждая новая рыба попадает в журнал с моделью, рекордом и заметкой рыболова. Десять ночных заказов подскажут, куда плыть, на что ловить и какую рыбу искать.</p>
+          <span class="tag">Коллекция, рекорды и награды</span>
+        </article>
+        <article class="f-card reveal">
+          <div class="f-icon"><svg><use href="#i-map"/></svg></div>
+          <h3>Десять настроений ночи</h3>
+          <p>Ясный причал, туманная бухта с сиянием, дождливый Углепад, затопленный лес, болото, фьорд, старый маяк, светящиеся пещеры, замёрзшее озеро и Бездна океана.</p>
+          <span class="tag">Погода · время · атмосфера</span>
+        </article>
+        <article class="f-card reveal" data-delay="1">
+          <div class="f-icon"><svg><use href="#i-coin"/></svg></div>
+          <h3>Садок и торговля</h3>
+          <p>Оставляйте улов в садке и продавайте из инвентаря — или отпускайте рыбу обратно и получайте +25% монет и опыта. Каждый вечер — новая стратегия.</p>
+          <span class="tag">Магазин снастей и снаряжения</span>
+        </article>
+        <article class="f-card reveal" data-delay="2">
+          <div class="f-icon"><svg><use href="#i-users"/></svg></div>
+          <h3>Совместная рыбалка по LAN</h3>
+          <p>Собирайте до шести рыбаков на одном озере: общий чат, события поимок, живые удочки друзей на причале и тёплые ночные посиделки.</p>
+          <span class="tag">LAN · Radmin VPN · чат и события</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOOP ================= -->
+  <section class="section alt" id="loop">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-mouse"/></svg> Как играть</div>
+        <h2>Четыре шага до <em>легенды</em></h2>
+        <p class="lead">Управление простое, но борьба с крупной рыбой — это настоящий танец натяжения лески и выносливости. Посмотрите, как проходит ночь.</p>
+      </div>
+
+      <div class="loop-grid">
+        <div class="sim reveal" id="sim" data-step="1">
+          <div class="sim-stage">
+            <div class="sim-moon"></div>
+            <div class="sim-hills"></div>
+            <div class="sim-water"></div>
+            <span class="sim-ripple sr1"></span><span class="sim-ripple sr2"></span><span class="sim-ripple sr3"></span>
+            <div class="sim-line"></div>
+            <div class="sim-bobber"><i class="sb-tip"></i><i class="sb-ball"></i></div>
+            <div class="sim-tag" id="simTag">Зажмите ЛКМ</div>
+            <div class="sim-charge"><span>Сила заброса</span><div class="sim-meter"><i></i></div></div>
+            <div class="sim-tension"><span>Натяжение лески</span><div class="sim-meter"><i></i></div></div>
+          </div>
+          <div class="sim-caption">
+            <div class="sim-phase" id="simPhase">Шаг 01</div>
+            <div>
+              <b id="simTitle">Заброс</b>
+              <p id="simText">Прицельтесь мышью, зажмите ЛКМ и отпустите в нужный момент — дальность зависит от силы и удочки.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="steps" id="simSteps">
+            <button class="step active" type="button" data-step="1">
+              <div class="step-num">01</div>
+              <div><h4>Заброс</h4><p>Прицельтесь мышью, зажмите ЛКМ и отпустите в нужный момент — дальность зависит от силы и удочки.</p></div>
+              <kbd>ЛКМ</kbd>
+            </button>
+            <button class="step" type="button" data-step="2">
+              <div class="step-num">02</div>
+              <div><h4>Ожидание</h4><p>Светящийся поплавок покачивается на воде. Меняйте наживку колесом мыши, клавишей Q или цифрами 1–0.</p></div>
+              <kbd>Q · 1–0</kbd>
+            </button>
+            <button class="step" type="button" data-step="3">
+              <div class="step-num">03</div>
+              <div><h4>Подсечка</h4><p>Поплавок уходит под воду — не зевайте! Нажмите ЛКМ или пробел, чтобы подсечь рыбу.</p></div>
+              <kbd>ЛКМ / Space</kbd>
+            </button>
+            <button class="step" type="button" data-step="4">
+              <div class="step-num">04</div>
+              <div><h4>Вываживание</h4><p>Подматывайте, когда рыба устала, и отпускайте катушку, когда леска звенит на красной зоне или рыба уходит в рывок.</p></div>
+              <kbd>ЛКМ</kbd>
+            </button>
+          </div>
+          <p class="steps-hint">Нажмите на любой шаг, чтобы остановить демонстрацию и рассмотреть его отдельно.</p>
+        </div>
+      </div>
+
+      <div class="keys-grid" id="keysGrid">
+        <div class="key-card reveal"><div class="kc-keys"><kbd>ЛКМ</kbd></div><span>Зажать — сила заброса, отпустить — заброс. Подсечка и подмотка.</span></div>
+        <div class="key-card reveal" data-delay="1"><div class="kc-keys"><kbd>Space</kbd></div><span>Подсечь рыбу в момент поклёвки.</span></div>
+        <div class="key-card reveal" data-delay="2"><div class="kc-keys"><kbd>Q</kbd><kbd>Колесо</kbd><kbd>1–0</kbd></div><span>Сменить наживку. Цифры выбирают слоты коробки напрямую.</span></div>
+        <div class="key-card reveal" data-delay="3"><div class="kc-keys"><kbd>R</kbd></div><span>Сменить удочку.</span></div>
+        <div class="key-card reveal"><div class="kc-keys"><kbd>Enter</kbd></div><span>Оставить рыбу в садке — продать её можно из инвентаря.</span></div>
+        <div class="key-card reveal" data-delay="1"><div class="kc-keys"><kbd>Backspace</kbd></div><span>Отпустить рыбу: +25% монет и опыта.</span></div>
+        <div class="key-card reveal" data-delay="2"><div class="kc-keys"><kbd>I</kbd></div><span>Инвентарь: удочки, наживки, снаряжение, садок.</span></div>
+        <div class="key-card reveal" data-delay="3"><div class="kc-keys"><kbd>Tab</kbd><kbd>B</kbd><kbd>M</kbd></div><span>Журнал · магазин · карта локаций.</span></div>
+        <div class="key-card reveal"><div class="kc-keys"><kbd>WASD</kbd><kbd>Shift</kbd></div><span>Ходить по берегу и бежать.</span></div>
+        <div class="key-card reveal" data-delay="1"><div class="kc-keys"><kbd>Esc</kbd><kbd>F11</kbd></div><span>Пауза · полноэкранный режим.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORLD / LOCATIONS ================= -->
+  <section class="section" id="world">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-map"/></svg> Карта мест</div>
+        <h2>Десять берегов — <em>десять</em> разных ночей</h2>
+        <p class="lead">Выберите локацию и посмотрите, как меняется озеро: небо, вода, туман, сияние и рыба, которая ждёт именно здесь. Нажмите на название рыбы, чтобы открыть её карточку.</p>
+      </div>
+
+      <div class="loc-layout reveal">
+        <div class="scene fx-sparks" id="locScene" role="img" aria-label="Пейзаж локации">
+          <div class="s-aurora"></div>
+          <div class="s-moon"></div>
+          <div class="s-m1"></div>
+          <div class="s-m2"></div>
+          <div class="s-water"></div>
+          <div class="s-glitter"></div>
+          <div class="s-fog"></div>
+          <div class="s-fx"></div>
+          <div class="s-sparks"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scene-label"><i></i><span id="locSceneName">Тихий причал</span></div>
+          <div class="scene-weather" id="locSceneWeather">Ясная ночь · 12°C</div>
+        </div>
+
+        <div class="loc-info">
+          <div class="loc-panel" id="locPanel">
+            <div class="loc-weather" id="locWeather">Ясная ночь</div>
+            <h3 class="loc-name" id="locName">Тихий причал</h3>
+            <p class="loc-tagline" id="locTagline">«Где каждая рябь ловит луну.»</p>
+            <p class="loc-desc" id="locDesc"></p>
+            <div class="loc-meta">
+              <span class="loc-meta-item"><svg width="14" height="14"><use href="#i-spark"/></svg> <b id="locTemp">12°C</b></span>
+              <span class="loc-meta-item"><svg width="14" height="14"><use href="#i-moon"/></svg> Ночь с <b id="locHour">21:36</b></span>
+              <span class="loc-meta-item"><svg width="14" height="14"><use href="#i-fish"/></svg> <b id="locCount">12</b> видов рыбы</span>
+            </div>
+            <div class="loc-fish">
+              <div class="loc-fish-label">Рыба этих мест</div>
+              <div class="loc-fish-chips" id="locFish"></div>
+            </div>
+          </div>
+          <div class="loc-tabs" id="locTabs" role="tablist" aria-label="Выбор локации"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FISH ENCYCLOPEDIA ================= -->
+  <section class="section alt" id="fish">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-star"/></svg> Энциклопедия рыб</div>
+        <h2>От солнечного ушастика до <em>Пожирателя миров</em></h2>
+        <p class="lead">Все 66 обитателей озера Ноктюрн: шесть ступеней редкости, вес и длина, цена, характер борьбы, родные берега и любимые наживки. Найдите рыбу мечты — и узнайте, где и на что её ловить.</p>
+      </div>
+
+      <div class="fish-tools reveal">
+        <label class="search">
+          <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск рыбы</span>
+          <svg><use href="#i-search"/></svg>
+          <input id="fishSearch" type="search" placeholder="Поиск по названию или латинскому имени…" autocomplete="off">
+        </label>
+        <div class="select-wrap">
+          <select id="locFilter" aria-label="Фильтр по локации"><option value="all">Все локации</option></select>
+        </div>
+        <div class="select-wrap">
+          <select id="fishSort" aria-label="Сортировка">
+            <option value="rarity">Сначала редкие</option>
+            <option value="rarityAsc">Сначала обычные</option>
+            <option value="weight">Самые тяжёлые</option>
+            <option value="value">Самые дорогие</option>
+            <option value="name">По алфавиту</option>
+          </select>
+        </div>
+        <div class="filter-chips" id="rarityChips" role="group" aria-label="Фильтр по редкости"></div>
+      </div>
+      <div class="fish-count" id="fishCount" aria-live="polite"></div>
+      <div class="fish-grid" id="fishGrid"></div>
+      <div class="more-wrap"><button class="btn btn-ghost" id="fishMore" type="button">Показать ещё</button></div>
+    </div>
+  </section>
+
+  <!-- ================= GEAR ================= -->
+  <section class="section" id="gear">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-rod"/></svg> Снаряжение</div>
+        <h2>Всё, что лежит в <em>ящике рыбака</em></h2>
+        <p class="lead">Полный каталог: 25 удочек, 22 наживки, 12 предметов снаряжения и три ветки постоянных улучшений. Выбирайте, сравнивайте характеристики и собирайте набор под свой стиль ловли.</p>
+      </div>
+
+      <div class="tabs reveal" id="gearTabs" role="tablist" aria-label="Категории снаряжения">
+        <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-rods" id="tab-rods" data-tab="rods">Удочки <span class="tab-count" id="countRods">25</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-baits" id="tab-baits" data-tab="baits" tabindex="-1">Наживки <span class="tab-count" id="countBaits">22</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-gear" id="tab-gear" data-tab="gear" tabindex="-1">Снаряжение <span class="tab-count" id="countGear">12</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-upgrades" id="tab-upgrades" data-tab="upgrades" tabindex="-1">Улучшения <span class="tab-count" id="countUpgrades">3</span></button>
+      </div>
+
+      <div class="panel active" id="panel-rods" role="tabpanel" aria-labelledby="tab-rods">
+        <p class="panel-intro reveal"><b>PWR</b> — сила удилища, <b>REEL</b> — скорость катушки, <b>CAST</b> — дальность заброса, <b>LINE</b> — прочность лески, <b>LUCK</b> — удача на редкую рыбу. Удочки отсортированы по цене: от стартовой ивовой до Удочки Сердца мира.</p>
+        <div class="rod-grid" id="rodGrid"></div>
+      </div>
+
+      <div class="panel" id="panel-baits" role="tabpanel" aria-labelledby="tab-baits" hidden>
+        <p class="panel-intro reveal">Наживка смещает шансы в сторону определённых видов рыб. <b>Червь-выползок</b> бесконечен и всегда лежит в коробке, остальные покупаются в магазине. Цифры <b>1–0</b> и клавиша <b>Q</b> переключают наживку прямо во время ловли.</p>
+        <div class="bait-grid" id="baitGrid"></div>
+      </div>
+
+      <div class="panel" id="panel-gear" role="tabpanel" aria-labelledby="tab-gear" hidden>
+        <p class="panel-intro reveal">В каждом слоте — лодка, фонарь, рюкзак с садком и прикормка — активен один предмет. Бонусы разных слотов перемножаются между собой и складываются с уровнями улучшений.</p>
+        <div class="gear-groups" id="gearGroups"></div>
+      </div>
+
+      <div class="panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" hidden>
+        <p class="panel-intro reveal">Постоянные улучшения покупаются в магазине и действуют всю игру. У каждой ветки четыре уровня, и каждый уровень усиливает эффект.</p>
+        <div class="up-grid" id="upGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS ================= -->
+  <section class="section alt" id="progress">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-book"/></svg> Ночные заказы и прогресс</div>
+        <h2>Каждая ночь — <em>новая глава</em></h2>
+        <p class="lead">Десять ночных заказов проведут вас от первых трёх рыбок до Лунопадного левиафана. За выполнение — монеты и опыт, а за каждый новый уровень — почётное звание.</p>
+      </div>
+
+      <div class="progress-layout">
+        <div class="quests-grid" id="questsGrid"></div>
+        <aside class="side-stack">
+          <div class="level-card reveal">
+            <h3>Путь рыбака</h3>
+            <div id="levelList"></div>
+            <p class="xp-note">До 2 уровня нужно 150 XP, каждый следующий порог растёт на 130 XP. Максимальный уровень — 30-й. Опыт дают поимки, новые виды в журнале и заказы.</p>
+          </div>
+          <div class="econ-card reveal" data-delay="1">
+            <h3>Монеты и садок</h3>
+            <ul class="econ-list">
+              <li><svg><use href="#i-coin"/></svg><span>Старт — <b>45 монет</b>. Монеты дают поимки, заказы и продажа улова.</span></li>
+              <li><svg><use href="#i-check"/></svg><span><b>Enter</b> — оставить рыбу в садке. Продать её можно из инвентаря клавишей <b>I</b>.</span></li>
+              <li><svg><use href="#i-spark"/></svg><span><b>Backspace</b> — отпустить рыбу и получить <b>+25% монет и опыта</b>.</span></li>
+              <li><svg><use href="#i-rod"/></svg><span>Магазин <b>B</b>: удочки, наживки, лодки, фонари, рюкзаки, прикормки и улучшения.</span></li>
+              <li><svg><use href="#i-star"/></svg><span>Журнал <b>Tab</b> хранит каждую пойманную рыбу, её рекорд и подсказку.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><svg><use href="#i-spark"/></svg> Интерфейс</div>
+        <h2>Чистый экран. <em>Ничего</em> лишнего.</h2>
+        <p class="lead">Основной HUD разгружен: справа — только компактная карточка удочки, текущая наживка и заметная кнопка «Инвентарь [I]». Всё остальное — в один клик или клавишу. Нажмите на любой скриншот, чтобы рассмотреть его крупнее.</p>
+      </div>
+
+      <div class="bento">
+        <article class="b-card wide reveal">
+          <button class="b-img" type="button" data-lb="0" aria-label="Открыть скриншот: Главное меню"><img src="tests/shots/ru_menu.png" alt="Главное меню Midnight Fishing на русском" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Главное меню</span>
+            <h3>Тишина, луна и причал</h3>
+            <p>Атмосферный вход в игру: продолжить ночь, открыть журнал, магазин, карту мест или позвать друзей по LAN.</p>
+          </div>
+        </article>
+
+        <article class="b-card narrow reveal" data-delay="1">
+          <button class="b-img" type="button" data-lb="1" aria-label="Открыть скриншот: Журнал рыболова"><img src="tests/shots/ru_journal.png" alt="Журнал рыболова" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Журнал</span>
+            <h3>Каждая рыба — открытие</h3>
+            <p>Модель, латинское имя, вес, длина, рекорд и подсказка, где и на что её искать.</p>
+          </div>
+        </article>
+
+        <article class="b-card third reveal">
+          <button class="b-img" type="button" data-lb="2" aria-label="Открыть скриншот: Карта путешествий"><img src="tests/shots/ru_travel.png" alt="Карта путешествий" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Карта мест</span>
+            <h3>Куда отправимся?</h3>
+            <p>Десять берегов со своей погодой, палитрой и рыбой.</p>
+          </div>
+        </article>
+
+        <article class="b-card third reveal" data-delay="1">
+          <button class="b-img" type="button" data-lb="3" aria-label="Открыть скриншот: Магазин снастей"><img src="tests/shots/ru_shop.png" alt="Магазин снастей" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Магазин</span>
+            <h3>Новая удочка — новая ночь</h3>
+            <p>Удочки, наживки, лодки, фонари и рюкзаки с постоянными бонусами.</p>
+          </div>
+        </article>
+
+        <article class="b-card third reveal" data-delay="2">
+          <button class="b-img" type="button" data-lb="4" aria-label="Открыть скриншот: Туманная бухта с северным сиянием"><img src="tests/shots/world_mistcove.png" alt="Туманная бухта с северным сиянием" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Атмосфера</span>
+            <h3>Сияние над водой</h3>
+            <p>Погода, туман, дождь и свет фонаря меняют каждое озеро до неузнаваемости.</p>
+          </div>
+        </article>
+
+        <article class="b-card half reveal">
+          <button class="b-img" type="button" data-lb="5" aria-label="Открыть скриншот: Причал Углепад под дождём"><img src="tests/shots/world_emberpier.png" alt="Пирс под дождём" loading="lazy" width="1600" height="900"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Погода</span>
+            <h3>Тёплые фонари, холодный дождь</h3>
+            <p>На причале Углепад капли стучат по воде, а в тени у свай уже ждёт крупный хищник.</p>
+          </div>
+        </article>
+
+        <article class="b-card half reveal" data-delay="1">
+          <button class="b-img" type="button" data-lb="6" aria-label="Открыть скриншот: Призрачный кои крупным планом"><img src="tests/shots/fish_koi.png" alt="Карп кои крупным планом" loading="lazy" width="1600" height="900" style="object-position:center 58%"><span class="zoom">Увеличить</span></button>
+          <div class="b-body">
+            <span class="b-chip">Детали</span>
+            <h3>Красота в каждой чешуйке</h3>
+            <p>Процедурные 3D-модели рыб: плавники, узоры, свечение и металлический блеск — при этом игра легко идёт даже на слабых ПК.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="section download" id="download">
+    <div class="wrap">
+      <div class="download-panel reveal">
+        <div>
+          <div class="eyebrow"><svg><use href="#i-moon"/></svg> Пора на причал</div>
+          <h2>Ночь уже опустилась на озеро</h2>
+          <p>Скачайте Midnight Fishing для Windows, возьмите удочку и послушайте, как вода шепчет у свай. Без установки, без интернета и без спешки.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="build/MidnightFishing.exe" download>
+              <svg width="18" height="18"><use href="#i-download"/></svg>
+              Скачать MidnightFishing.exe
+            </a>
+            <a class="btn btn-gold-outline" href="#top">Наверх к луне</a>
+          </div>
+          <div class="file-meta">Версия 1.0.0 · Windows 10/11 (x64) · ≈ 105 МБ · встроенный PCK · Godot 4.8</div>
+        </div>
+        <div class="keys-card">
+          <h4>Шпаргалка рыбака</h4>
+          <div class="key-row"><span>Заброс и подмотка</span><kbd>ЛКМ</kbd></div>
+          <div class="key-row"><span>Подсечка во время поклёвки</span><kbd>Space / ЛКМ</kbd></div>
+          <div class="key-row"><span>Сменить наживку / удочку</span><kbd>Q · 1–0 · R</kbd></div>
+          <div class="key-row"><span>Оставить в садке / отпустить</span><kbd>Enter / Backspace</kbd></div>
+          <div class="key-row"><span>Инвентарь</span><kbd>I</kbd></div>
+          <div class="key-row"><span>Журнал · магазин · карта</span><kbd>Tab · B · M</kbd></div>
+          <div class="key-row"><span>Пауза · полный экран</span><kbd>Esc · F11</kbd></div>
+        </div>
+      </div>
+
+      <div class="faq" id="faq">
+        <details class="faq-item reveal" open>
+          <summary>Нужно ли что-то устанавливать?</summary>
+          <p>Нет. Midnight Fishing запускается одним исполняемым файлом ≈ 105 МБ для Windows 10/11 (x64) — без установки и без интернета.</p>
+        </details>
+        <details class="faq-item reveal" data-delay="1">
+          <summary>Как играть по сети с друзьями?</summary>
+          <p>В игре есть совместный режим по LAN до шести рыбаков: общий чат, события поимок и живые удочки друзей на причале. Если вы не в одной локальной сети, поможет Radmin VPN.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Что выгоднее: оставить рыбу или отпустить?</summary>
+          <p>Оставленная рыба (Enter) отправляется в садок, и её можно продать из инвентаря — цена зависит от вида, веса и бонусов рюкзака. Отпущенная (Backspace) сразу приносит +25% монет и опыта, но не занимает садок.</p>
+        </details>
+        <details class="faq-item reveal" data-delay="1">
+          <summary>Почему срывается рыба?</summary>
+          <p>Следите за натяжением лески: при подмотке и во время рывков оно растёт. Если шкала уходит в красную зону — отпустите ЛКМ и дайте рыбе уйти в рывок, а когда она устанет — снова подматывайте. Прочность лески зависит от удочки.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Сколько всего контента в игре?</summary>
+          <p>66 видов рыб шести ступеней редкости, 10 локаций, 25 удочек, 22 наживки, 12 предметов снаряжения, 3 ветки улучшений по 4 уровня, 10 ночных заказов, журнал с рекордами и 30 уровней рыбака.</p>
+        </details>
+        <details class="faq-item reveal" data-delay="1">
+          <summary>Пойдёт ли игра на слабом ноутбуке?</summary>
+          <p>Да, игра сделана на Godot 4.8 с низкополигональной 3D-графикой и процедурными моделями рыб. В настройках есть три профиля качества: низкое, среднее и высокое.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top"><svg style="width:20px;height:20px;color:var(--gold)"><use href="#i-moon"/></svg> MIDNIGHT FISHING</a>
+    <div>Озеро Ноктюрн · v1.0.0 · Тихая ночь. Беспокойное озеро. Что-то клюёт.</div>
+    <div class="footer-links">
+      <a href="#about">Об игре</a>
+      <a href="#world">Локации</a>
+      <a href="#fish">Рыбы</a>
+      <a href="#gear">Снаряжение</a>
+      <a href="#gallery">Интерфейс</a>
+      <a href="#download">Скачать</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg><use href="#i-up"/></svg></button>
+
+<!-- ============ FISH MODAL ============ -->
+<div class="modal" id="fishModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fmName">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="fm-art" id="fmArt">
+      <svg class="fish-svg" id="fmSvg" viewBox="0 0 240 100"><use id="fmUse" href="#fish-stream"/></svg>
+      <span class="fm-rarity" id="fmRarity"><i></i><span>Обычная</span></span>
+      <span class="fm-latin" id="fmLatin"></span>
+    </div>
+    <div class="fm-body">
+      <h3 class="fm-name" id="fmName"></h3>
+      <div class="fm-en" id="fmEn"></div>
+      <p class="fm-desc" id="fmDesc"></p>
+      <div class="fm-facts">
+        <div class="fm-fact"><b id="fmWeight"></b><span>вес</span></div>
+        <div class="fm-fact"><b id="fmLength"></b><span>длина</span></div>
+        <div class="fm-fact"><b id="fmValue"></b><span>цена, монет</span></div>
+        <div class="fm-fact"><b id="fmLocs"></b><span>локаций</span></div>
+      </div>
+      <div class="fm-section">
+        <h4>Характер борьбы</h4>
+        <div class="fm-stats">
+          <div class="fm-stat"><span>Сила</span><div class="bar"><i id="fmFightBar"></i></div><b id="fmFight"></b></div>
+          <div class="fm-stat"><span>Скорость</span><div class="bar"><i id="fmSpeedBar"></i></div><b id="fmSpeed"></b></div>
+          <div class="fm-stat"><span>Выносливость</span><div class="bar"><i id="fmStaminaBar"></i></div><b id="fmStamina"></b></div>
+          <div class="fm-stat"><span>Прыжки</span><div class="bar"><i id="fmJumpBar"></i></div><b id="fmJump"></b></div>
+        </div>
+      </div>
+      <div class="fm-section">
+        <h4>Где встретить</h4>
+        <div class="chip-list" id="fmLocations"></div>
+      </div>
+      <div class="fm-section">
+        <h4>На что клюёт</h4>
+        <div class="chip-list" id="fmBaits"></div>
+      </div>
+      <div class="fm-hint">
+        <svg><use href="#i-bulb"/></svg>
+        <div><b>Совет рыболова</b><span id="fmHint"></span></div>
+      </div>
+      <div class="fm-nav">
+        <span id="fmPos"></span>
+        <div class="fm-btns">
+          <button class="fm-btn" id="fmPrev" type="button">← Предыдущая</button>
+          <button class="fm-btn" id="fmNext" type="button">Следующая →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <figure class="lb-figure">
+    <button class="lb-close" type="button" data-lb-close aria-label="Закрыть">×</button>
+    <button class="lb-prev" type="button" id="lbPrev" aria-label="Предыдущий скриншот">‹</button>
+    <button class="lb-next" type="button" id="lbNext" aria-label="Следующий скриншот">›</button>
+    <img id="lbImg" src="" alt="">
+    <figcaption class="lb-cap"><b id="lbTitle"></b><span id="lbText"></span></figcaption>
+  </figure>
+</div>
+
+<audio id="ambientAudio" src="assets/audio/music_menu.wav" loop preload="none"></audio>

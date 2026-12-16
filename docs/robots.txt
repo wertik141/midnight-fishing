@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wertik141.github.io/midnight-fishing/sitemap.xml
